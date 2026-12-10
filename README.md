@@ -28,7 +28,7 @@ My gene is **FOXM1**, a transcription factor that drives cell division. My cance
 | File | Purpose |
 |---|---|
 | `Copy_of_00_start_here.ipynb` | Project instructions and setup check |
-| `294080_01_cohort_table.ipynb` | Cleans the raw patient export and builds Table 1 |
+| `294080_01_cohort_table.ipynb` | Cleans the raw patient data and builds Table 1 |
 | `294080_02_p53_analysis.ipynb` | Landscape, two statistical comparisons, figure, and the assembled answer |
 | `294080_03_extension.ipynb` | Extension (Option C): repeats the TP53 comparison across 12 cancer types |
 
@@ -46,9 +46,11 @@ All the data comes from open-access TCGA (tumours) and GTEx (normal tissue), de-
 - **'compare_groups'** is one function called twice (tumour vs normal, and TP53 mutant vs wild-type), rather than two almost identical functions. It uses a two-sided Mann-Whitney U test, because expression data is skewed.
 - **'run_analysis'** reuses 'expression_landscape' and 'compare_groups' instead of repeating their code.
 - **'plot_comparison'** overlays every sample as a point on the boxes, with sample sizes in the axis labels, so the number of samples behind each box is visible.
+- It is easier to reuse previous helpers than rewrite the code again as you could easily miss things.
 
 ## Testing 
 Each function has a check cell that runs it on a worked example with known answers, column order, group sizes, differences and verdict. All checks passed.
+I also created my own checks in the extension. 
 
 ## Extension: is the result the same in other cancers?
 Notebook 03 repeats the TP53 mutant vs wild-type comparison in all 12 cancer types, reusing the same 'compare_groups' function. Only cancer types with at least 20 mutant and 20 wild-type tumours are kept, because comparisons with small groups are not reliable evidence. All 12 met this minimum.
@@ -59,4 +61,4 @@ Notebook 03 repeats the TP53 mutant vs wild-type comparison in all 12 cancer typ
 
 The rise in FOXM1 when p53 is lost is therefore general rather than specific to pancreatic cancer, supporting its role as a proliferation gene.
 
-Three extra checks of my own confirm that the PAAD row matches the Notebook 02 result, that a stricter minimum group size keeps fewer cancer types, and that group sizes never exceed the number of tumours with TP53 data.
+I created three extra checks of my own to confirm that the PAAD roq matches the Notebook 02 result, that a stricter minimum group size keeps fewer cancer types and that group sizes never exceed the tumours with TP53 data.
